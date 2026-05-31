@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- GPU-Accelerated Scrolling Container -->
+    <Style x:Key="GPUAcceleratedContainerStyle" TargetType="Grid">
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="RenderOptions.EdgeMode" Value="Aliased"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="Aliased"/>
+    </Style>
+
+    <!-- Virtualized List Container for Game Library -->
+    <Style x:Key="VirtualizedGameListStyle" TargetType="ItemsControl">
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel Orientation="Horizontal"
+                                          VirtualizationMode="Recycling"
+                                          UseLayoutRounding="True"
+                                          SnapsToDevicePixels="True"/>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+
+    <!-- Optimized Game Card for List Display -->
+    <Style x:Key="OptimizedGameCardStyle" TargetType="ContentControl">
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="RenderOptions.EdgeMode" Value="Aliased"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="Aliased"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <!-- Reduce shadow effects for handheld performance -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            UseLayoutRounding="True"
+                            SnapsToDevicePixels="True"
+                            RenderOptions.EdgeMode="Aliased">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        UseLayoutRounding="True"
+                                        SnapsToDevicePixels="True"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Smooth Scroll Animation Style -->
+    <Style x:Key="SmoothScrollAnimation">
+        <Setter Property="FrameworkElement.Tag" Value="SmoothScroll"/>
+    </Style>
+
+    <!-- Reduced Animation Effects for Handheld -->
+    <Style x:Key="HandheldOptimizedAnimation">
+        <Style.Resources>
+            <Duration x:Key="DefaultAnimationDuration">0:0:0.2</Duration>
+            <!-- Reduced from standard 0.3s to 0.2s for faster feedback -->
+        </Style.Resources>
+    </Style>
+
+    <!-- Touch-Friendly Button Style -->
+    <Style x:Key="TouchFriendlyButtonStyle" TargetType="Button">
+        <Setter Property="MinHeight" Value="48"/> <!-- 48dp for easy touch targets -->
+        <Setter Property="MinWidth" Value="48"/>
+        <Setter Property="Padding" Value="12"/>
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="RenderOptions.EdgeMode" Value="Aliased"/>
+    </Style>
+
+    <!-- Optimized Border with Rounded Corners (reduced shadow) -->
+    <Style x:Key="OptimizedBorderStyle" TargetType="Border">
+        <Setter Property="UseLayoutRounding" Value="True"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="RenderOptions.EdgeMode" Value="Aliased"/>
+        <!-- Minimal drop shadow for handheld performance -->
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="2" ShadowDepth="1" Opacity="0.3"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
